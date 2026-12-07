@@ -1,0 +1,6 @@
+{
+  "sepolia": {
+    "token": "0x5D7e65A45D6434c96D3c5C25dDADFA492Cd15256",
+    "multisig": "0x6b5a7e7A0D635165723790E83377B72bF47E6B32"
+  }
+}
