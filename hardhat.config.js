@@ -4,12 +4,14 @@ require("@nomicfoundation/hardhat-toolbox");
 require("dotenv").config({ path: __dirname + "/deployment/.env" });
 
 // Private keys come from deployment/.env (never committed). Signer 2 and 3
-// are only needed for the multisig bonus.
+// are only needed for the multisig bonus. Empty or placeholder values ("0x...")
+// are ignored, so tests still run; scripts then explain which key is missing.
+const isPrivateKey = (key) => /^0x[0-9a-fA-F]{64}$/.test(key || "");
 const accounts = [
   process.env.PRIVATE_KEY,
   process.env.SIGNER2_PRIVATE_KEY,
   process.env.SIGNER3_PRIVATE_KEY,
-].filter(Boolean);
+].filter(isPrivateKey);
 
 module.exports = {
   solidity: {
