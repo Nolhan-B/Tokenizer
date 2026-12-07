@@ -1,0 +1,24 @@
+{
+  "name": "tokenizer",
+  "version": "1.0.0",
+  "description": "Mulhouse42 (M42) BEP-20 token + MultiSig42",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:token": "hardhat run deployment/scripts/1-deploy-token.js --network sepolia",
+    "demo:token": "hardhat run deployment/scripts/2-demo-token.js --network sepolia",
+    "deploy:multisig": "hardhat run deployment/scripts/3-deploy-multisig.js --network sepolia",
+    "demo:multisig": "hardhat run deployment/scripts/4-multisig-mint.js --network sepolia"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^18.0.10",
+    "hardhat": "^2.30.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1"
+  }
+}
