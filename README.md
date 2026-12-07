@@ -8,8 +8,10 @@ An ERC-20 token on the **Ethereum Sepolia testnet**, plus a **2-of-3 multisig** 
 |---|---|
 | Network | Ethereum **Sepolia** testnet (chain id 11155111) |
 | Token name / ticker | Mulhouse42 / **M42** |
-| Token contract | `0x5D7e65A45D6434c96D3c5C25dDADFA492Cd15256` — [Etherscan](https://sepolia.etherscan.io/address/0x5D7e65A45D6434c96D3c5C25dDADFA492Cd15256) |
-| MultiSig42 contract (bonus) | `0x6b5a7e7A0D635165723790E83377B72bF47E6B32` — [Etherscan](https://sepolia.etherscan.io/address/0x6b5a7e7A0D635165723790E83377B72bF47E6B32) |
+| Token contract | `0x5D7e65A45D6434c96D3c5C25dDADFA492Cd15256` |
+| Token page (name, ticker, holders, transfers) | https://sepolia.etherscan.io/token/0x5D7e65A45D6434c96D3c5C25dDADFA492Cd15256 |
+| Token source code (verified) | https://sepolia.etherscan.io/address/0x5D7e65A45D6434c96D3c5C25dDADFA492Cd15256#code |
+| MultiSig42 contract (bonus), owner of the token | `0x6b5a7e7A0D635165723790E83377B72bF47E6B32` — [Etherscan](https://sepolia.etherscan.io/address/0x6b5a7e7A0D635165723790E83377B72bF47E6B32#code) |
 
 ## Repository layout
 
@@ -20,6 +22,22 @@ deployment/          deployment scripts, tests, .env.example, addresses.json
 documentation/       whitepaper and user guide
 hardhat.config.js    Hardhat config (points to code/ and deployment/)
 ```
+
+## Choice of platform
+
+| Platform | Language / standard | Pros | Cons for this project |
+|---|---|---|---|
+| **Ethereum** (Sepolia testnet) ✅ | Solidity, ERC-20 | The reference smart-contract chain, the largest ecosystem, documentation and tooling; Etherscan; free Sepolia ETH (PoW or Google faucets) | Mainnet fees are high (irrelevant on a testnet) |
+| BNB Smart Chain (testnet) | Solidity, BEP-20 | Partner of the subject, cheap and fast, EVM-compatible | The official faucet requires holding real BNB on mainnet |
+| Polygon PoS (Amoy testnet) | Solidity, ERC-20 | EVM-compatible, cheap | Faucets also gated; smaller tooling ecosystem |
+| Solana (devnet) | Rust, SPL Token | Very fast and cheap | Tokens are created via the SPL Token program rather than a contract we write, so there is less code to show; Rust/Anchor is a steeper learning curve |
+| Tezos, Cardano… | Michelson/SmartPy, Plutus… | Formal-verification friendly | Small ecosystems, less tooling and documentation |
+
+We chose an **EVM chain** because one codebase then works on Ethereum, BNB Chain, Polygon and the others. Among those chains we chose **Sepolia** because its test ETH was obtainable for free. The same contracts are ready for BNB Chain testnet: `--network bscTestnet` is configured.
+
+## Choice of language: Solidity
+
+Solidity is the native language of EVM smart contracts: statically typed, with a syntax close to JavaScript and C++. It is the language of the ERC-20 reference implementations, of OpenZeppelin, and of every major tool (Hardhat, Remix, Etherscan verification). Vyper also targets the EVM, but its ecosystem is much smaller. Deployment and test scripts are written in **JavaScript** (Hardhat + ethers.js).
 
 ## Choices and their reasons
 
@@ -51,4 +69,22 @@ npm run deploy:multisig                    # bonus: hand ownership to the 2-of-3
 npm run demo:multisig                      # bonus: mint through the multisig
 ```
 
-See [documentation/](documentation/) for the whitepaper and the full user guide.
+## Deploying from a fresh clone (e.g. during the evaluation)
+
+```bash
+git clone <repo> tokenizer && cd tokenizer
+npm install && npm test
+# Option A, no key needed: local blockchain
+npx hardhat node                                                           # terminal 1
+npx hardhat run deployment/scripts/1-deploy-token.js --network localhost   # terminal 2, then scripts 2, 3, 4
+# Option B, public testnet: create deployment/.env from .env.example with funded testnet keys
+npm run deploy:token
+```
+
+No private key or API key is committed: they live only in `deployment/.env`, which is git-ignored. Every script checks its inputs (missing keys, no gas, nothing deployed yet, invalid address or amount, cap exceeded, token paused, wrong owner…). When a check fails, the script prints a clear error message instead of crashing.
+
+## Documentation
+
+- [documentation/whitepaper.md](documentation/whitepaper.md): purpose, tokenomics, security model
+- [documentation/user-guide.md](documentation/user-guide.md): install, deploy, use the token, use the explorer
+- [documentation/multisig.md](documentation/multisig.md): how the bonus multisig works

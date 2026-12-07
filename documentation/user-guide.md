@@ -53,7 +53,36 @@ It prints the token info, then transfers 42 M42, approves 10 M42 and burns 1 M42
 
 **See it in MetaMask:** enable test networks (*Settings → Advanced → Show test networks*) and select *Sepolia*. Then use *Import tokens* and paste the token address. M42 and its 18 decimals are detected automatically.
 
+## 5b. Using the block explorer (Etherscan)
+
+A block explorer is a public website that reads the blockchain and displays it. Nothing on it is controlled by us: everything shown comes from the chain itself.
+
+- **Token page**: https://sepolia.etherscan.io/token/0x5D7e65A45D6434c96D3c5C25dDADFA492Cd15256
+  - It shows the name **Mulhouse42** and the ticker **M42**, the total supply, the number of holders and the decimals.
+  - *Transfers* tab: every movement (mints come from `0x000…000`, burns go to it).
+  - *Holders* tab: who owns how much.
+- **Contract page**: https://sepolia.etherscan.io/address/0x5D7e65A45D6434c96D3c5C25dDADFA492Cd15256
+  - *Transactions*: every call made to the contract, with sender, function name, status and gas fee.
+  - *Contract → Code*: the verified Solidity source. Etherscan recompiled it and checked that it matches the deployed bytecode.
+  - *Contract → Read Contract*: free calls to `name`, `symbol`, `totalSupply`, `cap`, `balanceOf`, `owner`, `paused`…
+  - *Contract → Write Contract*: after *Connect to Web3* (MetaMask on Sepolia), send `transfer`, `approve`, `burn`… Calling `mint` or `pause` from a normal wallet fails, because only the owner (the multisig) can call them.
+  - *Events*: the `Transfer`, `Approval`, `OwnershipTransferred` logs.
+- **Any transaction** (`/tx/<hash>`): its status, block, sender, gas used, and the decoded input data.
+
+## 5c. Error handling
+
+The contracts reject invalid operations with explicit errors:
+- `OwnableUnauthorizedAccount`: caller is not the owner;
+- `ERC20ExceededCap`: the mint would go above 42M;
+- `EnforcedPause`: the token is paused;
+- `ERC20InsufficientBalance` / `ERC20InsufficientAllowance`: not enough tokens or allowance;
+- `MultiSig42: …` messages for the multisig.
+
+The scripts check everything before sending a transaction: missing or placeholder keys, no gas, contract not deployed on this network, invalid `RECIPIENT`/`AMOUNT`, cap exceeded, token paused, multisig not owner or caller not a signer. When a check fails, they print a one-line explanation and exit with code 1.
+
 ## 6. Bonus: multisig
+
+How the multisig works is explained in [multisig.md](multisig.md).
 
 ```bash
 npm run deploy:multisig
