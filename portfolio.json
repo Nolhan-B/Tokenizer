@@ -1,0 +1,33 @@
+{
+  "section": "42",
+  "period": "2026-12",
+  "stack": [
+    "Solidity",
+    "Hardhat",
+    "OpenZeppelin",
+    "JavaScript"
+  ],
+  "tags": [
+    "backend"
+  ],
+  "fr": {
+    "context": "42",
+    "tagline": "Un jeton ERC-20 piloté par un portefeuille à plusieurs signatures.",
+    "description": "Mulhouse42 (M42) est un jeton déployé sur le réseau de test Ethereum Sepolia. Ses droits d'administration appartiennent à un contrat qui exige deux signatures sur trois.",
+    "highlights": [
+      "Offre plafonnée, destruction de jetons et arrêt d'urgence",
+      "Contrat multisignature 2 sur 3 écrit à la main",
+      "Contrats vérifiés sur Etherscan"
+    ]
+  },
+  "en": {
+    "context": "42",
+    "tagline": "An ERC-20 token controlled by a multi-signature wallet.",
+    "description": "Mulhouse42 (M42) is a token deployed on the Ethereum Sepolia testnet. Its admin rights belong to a contract that requires two signatures out of three.",
+    "highlights": [
+      "Capped supply, token burning and emergency stop",
+      "Handwritten 2-of-3 multisig contract",
+      "Contracts verified on Etherscan"
+    ]
+  }
+}
